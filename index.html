@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drawrocker GUIDesigner — Sales Tutorial</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --warn: #f59e0b;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    padding: 80px 40px 60px;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 4px 12px;
+    border-radius: 2px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: var(--mono);
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .header-sub {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  .header-meta {
+    margin-top: 32px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .meta-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+
+  .meta-pill .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent3);
+    box-shadow: 0 0 6px var(--accent3);
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  nav a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 16px 20px;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  nav a:hover, nav a.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  /* SECTIONS */
+  section {
+    margin-bottom: 80px;
+    scroll-margin-top: 80px;
+  }
+
+  .section-number {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+
+  h2 {
+    font-family: var(--mono);
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 28px 0 12px;
+    font-family: var(--mono);
+  }
+
+  p { color: var(--text-dim); margin-bottom: 14px; }
+
+  /* OVERVIEW CARDS */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 28px 0;
+  }
+
+  .overview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .overview-card:hover {
+    border-color: rgba(0,212,255,0.3);
+    transform: translateY(-2px);
+  }
+
+  .overview-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* FLOW DIAGRAM */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 28px 0;
+    overflow-x: auto;
+    padding: 4px 0 16px;
+  }
+
+  .flow-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    text-align: center;
+    min-width: 130px;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .flow-step .step-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+
+  .flow-step .step-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .flow-step .step-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .flow-arrow {
+    color: var(--accent);
+    font-size: 18px;
+    padding: 0 8px;
+    flex-shrink: 0;
+    opacity: 0.5;
+  }
+
+  /* STEP BLOCKS */
+  .step-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin: 20px 0;
+    position: relative;
+  }
+
+  .step-block::before {
+    content: attr(data-step);
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+  }
+
+  .step-block h3 {
+    margin-top: 0;
+    font-size: 15px;
+    color: #fff;
+  }
+
+  /* TIP BOX */
+  .tip {
+    background: rgba(16,185,129,0.06);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-left: 3px solid var(--accent3);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .tip strong {
+    color: var(--accent3);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* WARNING BOX */
+  .warn-box {
+    background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-left: 3px solid var(--warn);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .warn-box strong {
+    color: var(--warn);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: #070b14;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #7dd3fc;
+    overflow-x: auto;
+    line-height: 1.8;
+  }
+
+  .code-block .comment { color: #374151; }
+  .code-block .path { color: var(--accent3); }
+  .code-block .keyword { color: var(--accent); }
+
+  /* WIDGET TABLE */
+  .widget-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13px;
+  }
+
+  .widget-table th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+
+  .widget-table td {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    vertical-align: top;
+  }
+
+  .widget-table tr:hover td {
+    background: rgba(0,212,255,0.03);
+  }
+
+  .widget-name {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  .widget-use {
+    color: var(--accent3);
+    font-size: 12px;
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    list-style: none;
+    margin: 16px 0;
+  }
+
+  .checklist li {
+    padding: 8px 0;
+    padding-left: 28px;
+    position: relative;
+    color: var(--text-dim);
+    font-size: 14px;
+    border-bottom: 1px solid rgba(30,45,69,0.5);
+  }
+
+  .checklist li::before {
+    content: '□';
+    position: absolute;
+    left: 0;
+    color: var(--border);
+    font-family: var(--mono);
+    font-size: 16px;
+  }
+
+  .checklist li.done::before {
+    content: '✓';
+    color: var(--accent3);
+  }
+
+  /* SCENARIO CARDS */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .scenario-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .scenario-card:hover {
+    border-color: rgba(124,58,237,0.4);
+    background: rgba(124,58,237,0.05);
+  }
+
+  .scenario-title {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .scenario-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .scenario-widgets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .widget-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent2);
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.2);
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+
+  /* NUMBERED STEPS */
+  .steps-list {
+    counter-reset: steps;
+    list-style: none;
+    margin: 20px 0;
+  }
+
+  .steps-list li {
+    counter-increment: steps;
+    padding: 16px 16px 16px 56px;
+    position: relative;
+    border-left: 1px solid var(--border);
+    margin-left: 20px;
+    margin-bottom: 4px;
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+
+  .steps-list li::before {
+    content: counter(steps);
+    position: absolute;
+    left: -20px;
+    top: 14px;
+    width: 38px;
+    height: 38px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .steps-list li strong {
+    display: block;
+    color: var(--text);
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+
+  /* KEYBOARD SHORTCUT */
+  kbd {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* FILE FORMAT BADGE */
+  .file-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+
+  .file-badge.xml { background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid rgba(0,212,255,0.2); }
+  .file-badge.itu { background: rgba(16,185,129,0.1); color: var(--accent3); border: 1px solid rgba(16,185,129,0.2); }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 32px 40px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* SCROLL ANIMATION */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    header, main, nav { padding-left: 20px; padding-right: 20px; }
+    h1 { font-size: 28px; }
+    .flow { flex-direction: column; align-items: flex-start; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">ITE SDK · Sales Guide</div>
+  <h1>Drawrocker <span>GUIDesigner</span><br>Quick Start Tutorial</h1>
+  <p class="header-sub">Build professional touchscreen panel UIs without writing a single line of code. From zero to demo in under 2 hours.</p>
+  <div class="header-meta">
+    <div class="meta-pill"><span class="dot"></span> No coding required</div>
+    <div class="meta-pill"><span class="dot" style="background:var(--accent);box-shadow:0 0 6px var(--accent)"></span> PC Simulator included</div>
+    <div class="meta-pill"><span class="dot" style="background:var(--warn);box-shadow:0 0 6px var(--warn)"></span> Windows only</div>
+  </div>
+</header>
+
+<nav>
+  <a href="#overview" class="active">Overview</a>
+  <a href="#setup">Setup</a>
+  <a href="#first-ui">First UI</a>
+  <a href="#widgets">Widgets</a>
+  <a href="#scenarios">Demo Scenarios</a>
+  <a href="#simulate">Simulate</a>
+  <a href="#tips">Tips</a>
+</nav>
+
+<main>
+
+  <!-- OVERVIEW -->
+  <section id="overview" class="fade-in">
+    <div class="section-number">01 — Overview</div>
+    <h2>What is Drawrocker GUIDesigner?</h2>
+    <p>Drawrocker is ITE's official PC-based GUI design tool for building touchscreen panel interfaces. You design everything visually on your Windows PC, preview it in a built-in simulator, and the output file loads directly onto ITE AP SoC hardware — no programming needed for the visual layer.</p>
+
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="card-icon">🎨</div>
+        <div class="card-title">Visual Design</div>
+        <div class="card-desc">Drag and drop widgets onto a canvas. Set colors, fonts, positions with a property panel — like PowerPoint for panel UIs.</div>
+      </div>
+      <div class="overview-card">
+        <div class="card-icon">▶️</div>
+        <div class="card-title">PC Simulator</div>
+        <div class="card-desc">Preview your UI instantly on your laptop. No hardware needed. Show clients a live demo before any panel is ordered.</div>
+      </div>
+      <div class="overview-card">
+        <div class="card-icon">📦</div>
+        <div class="card-title">Export Ready</div>
+        <div class="card-desc">Export as .itu file. Engineers can deploy it directly to the ITE SoC panel — what you see is exactly what gets displayed.</div>
+      </div>
+    </div>
+
+    <h3>How the workflow works</h3>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="step-num">STEP 1</div>
+        <div class="step-label">Design UI</div>
+        <div class="step-sub">Drawrocker tool</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-num">STEP 2</div>
+        <div class="step-label">Simulate</div>
+        <div class="step-sub">PC preview</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-num">STEP 3</div>
+        <div class="step-label">Export .itu</div>
+        <div class="step-sub">Output file</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-num">STEP 4</div>
+        <div class="step-label">Client Review</div>
+        <div class="step-sub">Show &amp; iterate</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:rgba(16,185,129,0.4)">
+        <div class="step-num" style="color:var(--accent3)">DONE</div>
+        <div class="step-label">Deploy</div>
+        <div class="step-sub">Engineer handles</div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <strong>💡 SALES TIP</strong>
+      You handle Steps 1–4. The engineer takes over at Step 5. Your job is to make the client say "yes" with a great demo — you don't need to touch any code.
+    </div>
+
+    <h3>Two file formats you'll use</h3>
+    <p>
+      <span class="file-badge xml">.xml</span> — Your saved project file. Edit anytime, like a Photoshop .psd file.<br><br>
+      <span class="file-badge itu">.itu</span> — The export file for the simulator and hardware. Generate this when you're ready to preview or hand off.
+    </p>
+  </section>
+
+  <!-- SETUP -->
+  <section id="setup" class="fade-in">
+    <div class="section-number">02 — Setup</div>
+    <h2>Getting the Tool Running</h2>
+
+    <div class="step-block" data-step="PREREQUISITE">
+      <h3>System Requirements</h3>
+      <ul class="checklist">
+        <li>Windows PC (7, 8, 10, or 11)</li>
+        <li>Microsoft Visual Studio 2013 Tools for Office Runtime installed</li>
+        <li>Screen resolution set to 1280×1024 or higher</li>
+        <li>Display color set to 32-bit</li>
+        <li>Text size set to "Small" (100%) in Display Settings</li>
+      </ul>
+      <div class="warn-box">
+        <strong>⚠ IMPORTANT</strong>
+        If your Windows text size is set to "Medium" or "Large", the Drawrocker UI will show overlapping text and become hard to use. Set it to Small before launching.
+      </div>
+    </div>
+
+    <div class="step-block" data-step="LAUNCH">
+      <h3>Finding and Launching the Tool</h3>
+      <p>Once you have the ITE SDK package, the tool is located at:</p>
+      <div class="code-block">
+        <span class="path">sdk/itu/tool/bin/DrawrockerGUIDesigner.exe</span>
+      </div>
+      <p>Double-click to launch. No installation needed — it runs directly.</p>
+    </div>
+
+    <div class="step-block" data-step="FIRST LAUNCH">
+      <h3>What You'll See</h3>
+      <p>The Drawrocker interface has four main areas:</p>
+      <ol class="steps-list">
+        <li><strong>Widget Library (left panel)</strong> — All available UI components you can drag onto the canvas</li>
+        <li><strong>Canvas (center)</strong> — Your design surface, representing the physical panel screen</li>
+        <li><strong>Layer Tree (right panel)</strong> — Hierarchy of all elements in your design</li>
+        <li><strong>Properties Panel (bottom or right)</strong> — Settings for the currently selected widget (position, size, color, text)</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FIRST UI -->
+  <section id="first-ui" class="fade-in">
+    <div class="section-number">03 — First UI</div>
+    <h2>Building Your First Panel UI</h2>
+    <p>Let's build a simple demo screen from scratch. This takes about 15 minutes.</p>
+
+    <div class="step-block" data-step="STEP 1">
+      <h3>Create a New Project</h3>
+      <ol class="steps-list">
+        <li><strong>File → New</strong> — Start a new project</li>
+        <li><strong>Set canvas size</strong> — Match your target panel resolution (e.g. 480×272, 800×480, 1024×600). Ask the engineer if unsure.</li>
+        <li><strong>Save immediately</strong> as a <span class="file-badge xml">.xml</span> file with a descriptive name like <code style="color:var(--accent);font-family:var(--mono);font-size:12px">client_demo_v1.xml</code></li>
+      </ol>
+    </div>
+
+    <div class="step-block" data-step="STEP 2">
+      <h3>Add a Background</h3>
+      <ol class="steps-list">
+        <li><strong>Find "Background" widget</strong> in the widget library on the left</li>
+        <li><strong>Drag it onto the canvas</strong> — it fills the entire screen automatically</li>
+        <li><strong>In Properties</strong>, set the background color or load a background image (PNG format recommended)</li>
+      </ol>
+      <div class="tip">
+        <strong>💡 PRO TIP</strong>
+        Use the client's brand colors for the background. This makes the demo feel immediately relevant and personalized — clients are much more likely to approve a UI that already looks like their product.
+      </div>
+    </div>
+
+    <div class="step-block" data-step="STEP 3">
+      <h3>Add a Layer (Screen)</h3>
+      <p>Layers are the core organizational unit in Drawrocker. Think of each Layer as one "screen" or "page" of your UI.</p>
+      <ol class="steps-list">
+        <li><strong>Drag a "Layer" widget</strong> onto the canvas</li>
+        <li><strong>Rename it</strong> in the Layer Tree — use names like "HomeScreen", "MenuScreen", "SettingsScreen"</li>
+        <li><strong>All other widgets go inside a Layer</strong> — this is important for screen navigation later</li>
+      </ol>
+    </div>
+
+    <div class="step-block" data-step="STEP 4">
+      <h3>Add Text</h3>
+      <ol class="steps-list">
+        <li><strong>Drag a "Text" widget</strong> inside your Layer</li>
+        <li><strong>Double-click</strong> the widget to edit the text content</li>
+        <li><strong>In Properties</strong>, adjust: font size, font color, alignment (left/center/right), position (X, Y coordinates)</li>
+        <li>Use X and Y fields for precise positioning, or drag the widget directly on canvas</li>
+      </ol>
+    </div>
+
+    <div class="step-block" data-step="STEP 5">
+      <h3>Add a Button</h3>
+      <ol class="steps-list">
+        <li><strong>Drag a "Button" widget</strong> inside your Layer</li>
+        <li><strong>Set Normal Image</strong> — the button appearance when not pressed (use a PNG image)</li>
+        <li><strong>Set Focus Image</strong> — what the button looks like when highlighted</li>
+        <li><strong>Set Press Image</strong> — the pressed state</li>
+        <li>To show <strong>screen transitions</strong>, use the Action property → select "GotoLayer" and pick the destination Layer</li>
+      </ol>
+      <div class="tip">
+        <strong>💡 NO IMAGES? NO PROBLEM</strong>
+        You can use solid color rectangles as button images. Just create a simple colored PNG (even 1×1 pixel stretched) — it's good enough for a sales demo.
+      </div>
+    </div>
+
+    <div class="step-block" data-step="STEP 6">
+      <h3>Export for Preview</h3>
+      <ol class="steps-list">
+        <li><strong>File → Export</strong> (or the Export button in toolbar)</li>
+        <li><strong>Choose .itu format</strong> — this is the simulator-ready file</li>
+        <li>Save it in the same folder as your .xml project</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- WIDGETS -->
+  <section id="widgets" class="fade-in">
+    <div class="section-number">04 — Widgets</div>
+    <h2>Widget Reference for Sales Demos</h2>
+    <p>These are the widgets most useful for building convincing customer demos. You don't need to learn all 60+ widgets — start with these.</p>
+
+    <table class="widget-table">
+      <thead>
+        <tr>
+          <th>Widget</th>
+          <th>What it does</th>
+          <th>Best for</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="widget-name">Layer</span></td>
+          <td>A full screen / page container. All UI elements live inside a Layer.</td>
+          <td>Every project — use one Layer per screen</td>
+        </tr>
+        <tr>
+          <td><span class="widget-name">Background</span></td>
+          <td>Sets the panel background color or image.</td>
+          <td>First thing to add in every project</td>
+        </tr>
+        <tr>
+          <td><span class="widget-name">Text</span></td>
+          <td>Static label or heading text. Set font, size, color, position.</td>
+          <td>Labels, titles, status text</td>
+        </tr>
+        <tr>
+          <td><span class="widget-name">Button</span></td>
+          <td>Touchable button with Normal / Focus / Press states.</td>
+          <td>Navigation, actions, on/off controls</td>
+        </tr>
+        <tr>
+          <td><span class="widget-name">Icon</span></td>
+          <td>Displays a PNG image on screen.</td>
+          <td>Logos, icons, decorative graphics</td>
+        </tr>
+        <tr>
+          <td><span class="widget-name">BackgroundButton</span></td>
+          <td>Full-screen area that responds to touch anywhere.</td>
+          <td>Splash screens, tap-to-continue screens</td>
+        </tr>
+        <tr>
+          <td><span class="widget-name">TextBox</span></td>
+          <td>Scrollable text area for longer content.</td>
+          <td>Descriptions, product info, scrolling lists</td>
+        </tr>
+        <tr>
+          <td><span class="widget-name">ProgressBar</span></td>
+          <td>Horizontal bar showing a percentage value.</td>
+          <td>Loading bars, battery level, fill indicators</td>
+        </tr>
+        <tr>
+          <td><span class="widget-name">Animation</span></td>
+          <td>Plays a sequence of PNG frames as an animation.</td>
+          <td>Animated logos, loading spinners</td>
+        </tr>
+        <tr>
+          <td><span class="widget-name">AnalogClock</span></td>
+          <td>A live analog clock with customizable face and hands.</td>
+          <td>Time display demos, smart home panels</td>
+        </tr>
+        <tr>
+          <td><span class="widget-name">Meter</span></td>
+          <td>Gauge-style display (like a speedometer).</td>
+          <td>Industrial HMI demos, dashboards</td>
+        </tr>
+        <tr>
+          <td><span class="widget-name">Slideshow</span></td>
+          <td>Auto-cycling display of multiple images.</td>
+          <td>Product galleries, feature showcases</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="tip">
+      <strong>💡 LAYER ACTIONS — THE KEY TO NAVIGATION</strong>
+      To make buttons navigate between screens, select the button → go to Properties → find "Action" → set it to <code style="color:var(--accent);font-family:var(--mono);font-size:12px">GotoLayer</code> → choose the target Layer. This is all you need for a multi-screen demo — no coding required.
+    </div>
+  </section>
+
+  <!-- DEMO SCENARIOS -->
+  <section id="scenarios" class="fade-in">
+    <div class="section-number">05 — Demo Scenarios</div>
+    <h2>Ready-Made Demo Templates</h2>
+    <p>These are common UI patterns that work well for customer presentations. Each can be built in 30–60 minutes using only the widgets above.</p>
+
+    <div class="scenario-grid">
+      <div class="scenario-card">
+        <div class="scenario-title">🏠 Smart Home Control Panel</div>
+        <div class="scenario-desc">Home screen with room buttons, lighting controls, temperature display, and a back button.</div>
+        <div class="scenario-widgets">
+          <span class="widget-tag">Background</span>
+          <span class="widget-tag">Button ×4</span>
+          <span class="widget-tag">Text</span>
+          <span class="widget-tag">ProgressBar</span>
+          <span class="widget-tag">Layer ×3</span>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-title">🏭 Industrial HMI Dashboard</div>
+        <div class="scenario-desc">Machine status screen with gauges, alert indicators, and mode selection buttons.</div>
+        <div class="scenario-widgets">
+          <span class="widget-tag">Meter ×2</span>
+          <span class="widget-tag">ProgressBar</span>
+          <span class="widget-tag">Button</span>
+          <span class="widget-tag">Text</span>
+          <span class="widget-tag">Icon</span>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-title">🚗 Automotive Info Display</div>
+        <div class="scenario-desc">Multi-screen UI with navigation tabs: speed, media, and settings screens.</div>
+        <div class="scenario-widgets">
+          <span class="widget-tag">Layer ×4</span>
+          <span class="widget-tag">AnalogClock</span>
+          <span class="widget-tag">Button</span>
+          <span class="widget-tag">Animation</span>
+          <span class="widget-tag">Text</span>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-title">☕ Appliance Control UI</div>
+        <div class="scenario-desc">Coffee machine / washer style UI with mode selection, a start button, and a progress indicator.</div>
+        <div class="scenario-widgets">
+          <span class="widget-tag">Background</span>
+          <span class="widget-tag">RadioBox</span>
+          <span class="widget-tag">Button</span>
+          <span class="widget-tag">ProgressBar</span>
+          <span class="widget-tag">Text</span>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-title">🏢 Building Intercom Panel</div>
+        <div class="scenario-desc">Lobby panel with unit selector, call button, a clock, and a welcome message slideshow.</div>
+        <div class="scenario-widgets">
+          <span class="widget-tag">Slideshow</span>
+          <span class="widget-tag">AnalogClock</span>
+          <span class="widget-tag">Button</span>
+          <span class="widget-tag">ListBox</span>
+          <span class="widget-tag">Text</span>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-title">🛒 Retail Kiosk</div>
+        <div class="scenario-desc">Product showcase with image gallery, category buttons, and a contact screen.</div>
+        <div class="scenario-widgets">
+          <span class="widget-tag">Slideshow</span>
+          <span class="widget-tag">Button ×5</span>
+          <span class="widget-tag">Layer ×3</span>
+          <span class="widget-tag">TextBox</span>
+          <span class="widget-tag">Icon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULATE -->
+  <section id="simulate" class="fade-in">
+    <div class="section-number">06 — Simulate</div>
+    <h2>Running the PC Simulator</h2>
+    <p>The simulator lets you experience your UI exactly as it will appear on the real panel — before any hardware is involved. This is your most powerful sales tool.</p>
+
+    <div class="step-block" data-step="EXPORT FIRST">
+      <h3>Step 1 — Export to .itu</h3>
+      <p>Before simulating, you must export your design:</p>
+      <ol class="steps-list">
+        <li>Make sure your design is saved as <span class="file-badge xml">.xml</span></li>
+        <li>Go to <strong>File → Export</strong> and save as <span class="file-badge itu">.itu</span></li>
+        <li>Keep both files in the same folder</li>
+      </ol>
+    </div>
+
+    <div class="step-block" data-step="RUN SIMULATOR">
+      <h3>Step 2 — Launch the Simulator</h3>
+      <ol class="steps-list">
+        <li>From within Drawrocker, look for the <strong>Simulate / Run</strong> button in the toolbar</li>
+        <li>Or find the simulator executable in: <div class="code-block" style="margin:8px 0"><span class="path">sdk/itu/tool/bin/</span> <span class="comment">— look for simulator .exe</span></div></li>
+        <li>Load your <span class="file-badge itu">.itu</span> file when prompted</li>
+      </ol>
+    </div>
+
+    <div class="step-block" data-step="CLIENT DEMO">
+      <h3>Step 3 — Demo to Client</h3>
+      <p>In the simulator, you can click buttons and navigate between screens just like on a real touchscreen panel. Here's how to present it:</p>
+      <ul class="checklist">
+        <li>Walk through the main screen flow first</li>
+        <li>Let the client click through it themselves</li>
+        <li>Ask: "Would you want to change any colors, text, or layout?"</li>
+        <li>Note their feedback and update the .xml file live if possible</li>
+        <li>Re-export .itu and re-simulate to show changes immediately</li>
+      </ul>
+      <div class="tip">
+        <strong>💡 CLOSE THE DEAL</strong>
+        Showing a live, interactive prototype of their actual panel UI — in a meeting — is a massive competitive advantage. Most panel suppliers can only show static mockups or photos. You're showing a real working interface.
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips" class="fade-in">
+    <div class="section-number">07 — Tips</div>
+    <h2>Shortcuts &amp; Best Practices</h2>
+
+    <h3>Keyboard Shortcuts</h3>
+    <table class="widget-table">
+      <thead>
+        <tr><th>Shortcut</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Save project (.xml)</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>Redo</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>C</kbd> / <kbd>V</kbd></td><td>Copy / Paste widget</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>Remove selected widget</td></tr>
+        <tr><td>Arrow keys</td><td>Nudge selected widget 1px at a time</td></tr>
+        <tr><td><kbd>F8</kbd></td><td>Switch to Test Pattern view</td></tr>
+      </tbody>
+    </table>
+
+    <h3>File Organization Tips</h3>
+    <div class="code-block">
+<span class="comment">// Recommended folder structure for a client project</span>
+
+<span class="path">ClientName_Project/</span>
+  ├── <span class="keyword">design.xml</span>         <span class="comment">← your editable project file</span>
+  ├── <span class="keyword">design.itu</span>         <span class="comment">← exported simulator file</span>
+  ├── <span class="path">images/</span>
+  │   ├── background.png
+  │   ├── button_normal.png
+  │   ├── button_press.png
+  │   └── logo.png
+  └── <span class="path">versions/</span>
+      ├── design_v1.xml    <span class="comment">← keep version history</span>
+      └── design_v2.xml
+    </div>
+
+    <h3>Common Mistakes to Avoid</h3>
+    <div class="warn-box">
+      <strong>⚠ DON'T — Forget to put widgets inside a Layer</strong>
+      Every widget except Background must be inside a Layer. If you drop a button directly on the canvas without a Layer parent, it won't work correctly.
+    </div>
+    <div class="warn-box">
+      <strong>⚠ DON'T — Use JPG images</strong>
+      Drawrocker works with PNG files. Convert any JPG images to PNG before importing. Transparency in PNGs is fully supported.
+    </div>
+    <div class="warn-box">
+      <strong>⚠ DON'T — Forget to re-export .itu after changes</strong>
+      The simulator uses the .itu file, not the .xml. Every time you make changes, you must re-export to see them in the simulator.
+    </div>
+
+    <h3>Quick Demo Checklist</h3>
+    <p>Before presenting to a client, run through this checklist:</p>
+    <ul class="checklist">
+      <li>Canvas size matches the target panel resolution</li>
+      <li>All screens have a Background widget</li>
+      <li>All buttons have Normal, Focus, and Press images set</li>
+      <li>Navigation between screens works (GotoLayer actions set)</li>
+      <li>Text is readable at the actual screen size</li>
+      <li>.itu file has been re-exported after last change</li>
+      <li>Simulator runs without errors</li>
+    </ul>
+
+    <div class="tip">
+      <strong>💡 HANDOFF TO ENGINEERING</strong>
+      When the client approves the design, hand off: (1) the .xml project file, (2) all image assets in the /images folder, and (3) a note of the target panel resolution. The engineer will connect the UI behavior to the hardware from there.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  IDS Display · Drawrocker GUIDesigner Sales Tutorial · Based on ITE SDK v1.0.1 Documentation
+</footer>
+
+<script>
+  // Smooth scroll for nav links
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(l => {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Fade in on scroll
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const fadeObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  fadeEls.forEach(el => fadeObserver.observe(el));
+</script>
+
+</body>
+</html>
